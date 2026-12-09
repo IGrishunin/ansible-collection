@@ -288,3 +288,33 @@ localhost                  : ok=1    changed=0    unreachable=0    failed=0    s
 
 # Шаг 12
 *Заполнил документацию по коллекции и выложил в репо с тегом 1.0.0*
+
+# Шаг 13
+*Создал архив коллекции, находясь в корневой дирректории коллекции ./collections/ansible_collections/my_own_namespace/yandex_cloud_elk*
+```
+ansible-galaxy collection build
+```
+
+# Шаг 14-16
+*Создал директорию step_14 и перенёс туда playbook.yaml hosts.yaml и my_own_namespace-yandex_cloud_elk.tar.gz и выполнил команду установки коллекции*
+```ansible-galaxy collection install my_own_namespace-yandex_cloud_elk-1.0.0.tar.gz```
+После этого запустил плейбук
+```
+ansible-playbook -i hosts.yaml playbook.yaml
+```
+Получил вывод
+```
+PLAY [Test my_test playbook] ******************************************************************************************************
+
+TASK [my_own_namespace.yandex_cloud_elk.my_test_role : Create file with content using my_test module] *****************************
+[WARNING]: Platform linux on host localhost is using the discovered Python interpreter at /usr/bin/python3.11, but future
+installation of another Python interpreter could change the meaning of that path. See https://docs.ansible.com/ansible-
+core/2.18/reference_appendices/interpreter_discovery.html for more information.
+ok: [localhost]
+
+PLAY RECAP ************************************************************************************************************************
+localhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+```
+
+# Шаг 17
+*Вместо скринов предоставил вывод выполненных команд в необходимых шагах*
