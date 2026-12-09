@@ -1,0 +1,9 @@
+---
+- name: Test my_test playbook
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Import a collection role
+      ansible.builtin.import_role:
+        name: my_own_namespace.yandex_cloud_elk.my_test_role

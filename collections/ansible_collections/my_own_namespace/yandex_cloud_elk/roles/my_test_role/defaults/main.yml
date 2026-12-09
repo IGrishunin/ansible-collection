@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for my_test_role
+my_test_path: /tmp/ansible_my_test_default.txt
+my_test_content: |
+  default content
+  Hello World
